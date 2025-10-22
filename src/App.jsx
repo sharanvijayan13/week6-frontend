@@ -9,7 +9,7 @@ function App() {
   const postsPerPage = 3;
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/posts")
+    fetch(`${import.meta.env.VITE_API_URL}/api/posts`)
       .then((res) => res.json())
       .then((data) => setPosts(data))
       .catch(console.error);
@@ -17,15 +17,15 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await fetch("http://localhost:5000/api/posts", {
+    await fetch(`${import.meta.env.VITE_API_URL}/api/posts`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
 
-    const updated = await fetch("http://localhost:5000/api/posts").then((r) =>
-      r.json()
-    );
+    const updated = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/posts`
+    ).then((r) => r.json());
     setPosts(updated);
     setForm({ title: "", body: "", user_id: 1 });
   };
